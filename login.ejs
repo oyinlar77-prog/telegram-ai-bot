@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kirish</title>
+  <style>
+    body{margin:0;font-family:system-ui,Arial,sans-serif;background:#1f4e79;display:flex;min-height:100vh;align-items:center;justify-content:center;}
+    .box{background:#fff;padding:28px;border-radius:12px;width:320px;box-shadow:0 8px 30px rgba(0,0,0,.25);}
+    h2{margin:0 0 16px;color:#1f4e79;}
+    label{display:block;font-size:13px;color:#555;margin:10px 0 4px;}
+    input{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit;}
+    button{width:100%;margin-top:18px;padding:11px;background:#2e75b6;color:#fff;border:none;border-radius:8px;font:inherit;cursor:pointer;}
+    .err{color:#c0392b;font-size:13px;margin-top:10px;}
+  </style>
+</head>
+<body>
+  <form class="box" method="post" action="/admin/login">
+    <h2>Admin Panel</h2>
+    <label>Login</label>
+    <input name="username" autofocus />
+    <label>Parol</label>
+    <input name="password" type="password" />
+    <% if (error) { %><div class="err"><%= error %></div><% } %>
+    <button type="submit">Kirish</button>
+  </form>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<% layout('layout') %>
+<div class="card">
+  <h3>Foydalanish tarixi</h3>
+  <table>
+    <tr><th>Sana</th><th>Foydalanuvchi</th><th>Xizmat</th><th>Mavzu</th></tr>
+    <% history.forEach(function(h){ %>
+      <tr>
+        <td><%= new Date(h.created_at).toLocaleString('uz') %></td>
+        <td><%= h.username ? '@'+h.username : (h.first_name || h.user_id) %></td>
+        <td><%= h.service_title %></td>
+        <td><%= h.topic || '-' %></td>
+      </tr>
+    <% }) %>
+  </table>
+</div>
